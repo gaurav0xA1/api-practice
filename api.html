@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenStreetMap Demo</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Leaflet Routing Machine CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+<!-- Leaflet Routing Machine JS -->
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    <style>
+        #map {
+            align-content: center;
+            height: 800px;
+            width: 100%;
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>OpenStreetMap Demo</h1>
+    <div id="map"></div>
+    <script>
+        //initialize the map
+        var map = L.map('map').setView([27.7103, 85.3222], 13); //newyour coordinates , zoom level 13
+
+        //Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+
+        var routePoints = [
+            [27.6946, 85.2811], // 1. Kalanki
+            [27.6848, 85.2972], // 2. Balkhu
+            [27.6899, 85.3106], // 3. Sanepa / Kupondole Area
+            [27.6939, 85.3266], // 4. Maitighar
+            [27.7038, 85.3449], // 5. Gausala / Old Baneshwor
+            [27.7161, 85.3527], // 6. Chabahil
+            [27.7396, 85.3358], // 7. Maharajgunj / Chakrapath
+            [27.7397, 85.3196], // 8. Basundhara / Samakhusi
+            [27.7080, 85.2872]  // 9. Kalanki Side Return
+        ];
+        
+
+        //markup no 1
+        L.marker(routePoints[0]).addTo(map)
+            .bindPopup('Kalanki');
+
+        //markup no 2
+        L.marker(routePoints[1]).addTo(map)
+            .bindPopup('Balkhu');
+
+        //markup no 3 
+        L.marker(routePoints[2]).addTo(map)
+            .bindPopup('Sanepa');
+
+        //markup no 4
+        L.marker(routePoints[3]).addTo(map)
+            .bindPopup('Maitighar');
+
+        //markup no 5
+        L.marker(routePoints[4]).addTo(map)
+            .bindPopup('Gaushala');
+
+        //markup no 6
+        L.marker(routePoints[5]).addTo(map)
+            .bindPopup('Cabahil');
+
+        //markup no 7
+        L.marker(routePoints[6]).addTo(map)
+            .bindPopup('Maharajgunj');
+
+        //markup no 8
+        L.marker(routePoints[7]).addTo(map)
+            .bindPopup('Samakhusi');
+
+        //markup noi 9
+        L.marker(routePoints[8]).addTo(map)
+            .bindPopup('Kalanki Return');
+
+        //route
+        // L.polyline([
+        //     routePoints[0],
+        //     routePoints[1],
+        //     routePoints[2],
+        //     routePoints[3],
+        //     routePoints[4],
+        //     routePoints[5],
+        //     routePoints[6],
+        //     routePoints[7],
+        //     routePoints[8],
+        //     routePoints[0],
+        //     ], {
+        //         color:'blue',
+        //         weight:3
+        //     }).addTo(map);
+
+            // Road-based routing (uncommented and moved to window.onload for safety)
+        window.onload = function() {
+            L.Routing.control({
+                waypoints: routePoints.map(point => L.latLng(point[0], point[1])), // Convert to latLng objects
+                router: L.Routing.osrmv1() // Uses OSRM for road routing
+            }).addTo(map);
+        };
+
+
+
+    </script>
+</body>
+
+</html>

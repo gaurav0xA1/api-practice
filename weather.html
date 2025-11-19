@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenWeather Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .weather-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .weather-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .weather-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        .weather-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .weather-value {
+            color: #333;
+        }
+        .location {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .icon-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .icon-container img {
+            width: 100px;
+            height: 100px;
+        }
+        .temperature {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        .description {
+            text-align: center;
+            font-size: 20px;
+            color: #666;
+            text-transform: capitalize;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="weather-card">
+        <h1>Weather Information</h1>
+        <div class="location" id="name"></div>
+        <div class="icon-container" id="ico"></div>
+        <div class="temperature" id="tem"></div>
+        <div class="description" id="desc"></div>
+        <div class="weather-info">
+            <div class="weather-item">
+                <span class="weather-label">Humidity</span>
+                <span class="weather-value" id="hum"></span>
+            </div>
+            <div class="weather-item">
+                <span class="weather-label">Pressure</span>
+                <span class="weather-value" id="pres"></span>
+            </div>
+            <div class="weather-item">
+                <span class="weather-label">Wind Speed</span>
+                <span class="weather-value" id="wspd"></span>
+            </div>
+        </div>
+    </div>
+    <script>
+            var url = "https://api.openweathermap.org/data/2.5/weather?lat=27.6766&lon=85.3144&appid=7b15d3d9d16924015911f1dd38f5bd84&units=metric";
+            fetch(url)
+            .then(res=>res.json())
+            .then(data=> {
+                document.querySelector("#tem").textContent=`${Math.round(data.main.temp)}°C`;
+                document.querySelector("#pres").textContent=`${data.main.pressure} hPa`;
+                document.querySelector("#desc").textContent=data.weather[0].description;
+                var iconCode = data.weather[0].icon;
+                document.querySelector("#ico").innerHTML=`<img src="https://openweathermap.org/img/wn/${iconCode}@2x.png" alt="Weather icon">`;
+                document.querySelector("#hum").textContent=`${data.main.humidity}%`;
+                document.querySelector("#wspd").textContent=`${data.wind.speed} m/s`;
+                document.querySelector("#name").textContent=data.name;
+            })
+            .catch(error => console.error('Error:', error));
+    </script>
+</body>
+</html>
